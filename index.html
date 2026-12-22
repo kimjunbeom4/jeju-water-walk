@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>물이 되어 걷는 제주 | 숲에서 샘까지 걷는 반나절 여행</title>
+<meta name="description" content="스무 해 전의 비를 따라 걷는 제주. 빗방울이 지나온 숲과 땅속, 샘을 따라 걷는 반나절 여행을 준비하고 있습니다.">
+<meta property="og:title" content="물이 되어 걷는 제주">
+<meta property="og:description" content="스무 해 전의 비를 따라 걷는 제주">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kimjunbeom4.github.io/jeju-water-walk/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C11 10 6 15 6 21a10 10 0 0 0 20 0C26 15 21 10 16 2z' fill='%230b7a75'/%3E%3C/svg%3E">
+<style>
+  :root { --ink:#1b2a2e; --deep:#0d3b42; --forest:#0a4f4c; --soil:#08302f; --rock:#14191b; --teal:#0b7a75; --sea:#7cc4bc; --mist:#e8f2f1; --line:#b9d6d2; --tang:#c65412; --lane:2.25rem; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); background:#fff; font:400 1.0625rem/1.85 "Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif; word-break:keep-all; overflow-wrap:break-word; }
+  .wrap { width:min(100% - 2.5rem, 42rem); margin-inline:auto; }
+  h1, h2, h3, p, ol, ul { margin:0; }
+  h2 { font-size:clamp(1.5rem, 4.5vw, 2rem); line-height:1.4; color:var(--deep); margin-bottom:1.75rem; text-wrap:balance; }
+  p + p { margin-top:1.25rem; }
+  a { color:inherit; text-underline-offset:.2em; } :focus-visible { outline:3px solid var(--sea); outline-offset:3px; }
+
+  /* 위쪽 메뉴 */
+  html { scroll-padding-top:3.75rem; }
+  .bar { position:sticky; top:0; z-index:10; background:var(--deep); color:#fff; border-bottom:1px solid rgb(255 255 255 / .16); }
+  .bar .in { width:min(100% - 2.5rem, 72rem); min-height:3.75rem; margin-inline:auto; display:flex; align-items:center; gap:.75rem; }
+  .bar a { text-decoration:none; }
+  .bar .home { margin-right:auto; display:flex; align-items:center; gap:.5rem; min-height:2.75rem; font-weight:700; font-size:1.0625rem; line-height:1.3; }
+  .bar .home svg { width:1.25rem; height:1.5625rem; flex:none; }
+  .bar .home span span { display:inline-block; }
+  .bar .apply { order:2; padding:.5rem .875rem; border-radius:.5rem; background:#fff; color:var(--deep); font-weight:700; font-size:1rem; line-height:1.5; white-space:nowrap; }
+  .bar .apply:hover { background:var(--line); }
+  .bar .open { order:3; min-height:2.5rem; padding:.4375rem .75rem; border:1.5px solid var(--line); border-radius:.5rem; background:none; color:#fff; font-family:inherit; font-size:1rem; font-weight:700; line-height:1.5; cursor:pointer; }
+  .bar nav ul { margin:0; padding:0; list-style:none; display:flex; }
+  .bar nav a { display:block; padding:.625rem .75rem; font-size:1rem; line-height:1.5; }
+  .bar nav a:hover, .bar nav a[aria-current] { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.5em; }
+  .bar nav a[aria-current] { font-weight:700; }
+  .bar :focus-visible { outline:3px solid #7cc4bc; outline-offset:2px; }
+  @media (min-width:56rem) { .bar .open { display:none; } }
+  @media (max-width:55.99rem) {
+    .bar.js nav { position:absolute; inset:100% 0 auto; background:var(--deep); border-bottom:1px solid rgb(255 255 255 / .16); padding:.25rem 1.25rem 1rem; visibility:hidden; }
+    .bar.js.on nav { visibility:visible; }
+    .bar nav ul { flex-direction:column; } .bar nav li + li { border-top:1px solid rgb(255 255 255 / .16); }
+    .bar nav a { padding:.75rem 0; font-size:1.125rem; }
+  }
+  @media (max-width:22rem) { .bar .home svg { display:none; } .bar .home { font-size:.9375rem; } }
+
+  /* 빗방울의 여정 */
+  .journey { position:relative; color:#fff; overflow:clip; }
+  .scene { position:relative; overflow:hidden; }
+  .scene + .scene { margin-top:-2px; }
+  .say { position:relative; z-index:3; width:min(100% - 2.5rem, 64rem); margin-inline:auto; padding-left:calc(var(--lane) + 1.75rem); }
+  .say h2 { color:#fff; font-size:clamp(1.75rem, 6vw, 2.75rem); line-height:1.3; letter-spacing:-.01em; margin-bottom:1.25rem; }
+  .say .do { margin-top:1.75rem; font-weight:700; color:#cdeae6; }
+  .smu { display:flex; align-items:flex-start; gap:.75rem; max-width:26rem; margin-top:1.75rem; padding:.875rem 1rem; border-radius:.875rem; background:rgb(255 255 255 / .1); line-height:1.7; }
+  .smu svg { flex:none; width:1.75rem; margin-top:.1rem; } .smu b { display:block; font-size:.9375rem; line-height:1.4; color:#cdeae6; }
+  .sky { background:var(--deep); min-height:max(38rem, calc(100svh - 3.75rem)); padding-block:clamp(2.25rem, 9vh, 6rem) 7rem; }
+  .sky .say { padding-left:0; } .sky .smu { position:relative; z-index:3; background:#254f55; width:auto; margin:7rem 1.25rem 0 5.25rem; }
+  .brand { font-weight:700; color:var(--sea); }
+  h1 { margin-top:.75rem; font-size:clamp(2.4rem, 9.4vw, 4.75rem); line-height:1.2; letter-spacing:-.02em; }
+  .sky .lead { margin-top:1.25rem; font-size:clamp(1.125rem, 3.5vw, 1.375rem); line-height:1.7; color:var(--line); }
+  .acts { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.75rem; margin-top:1.75rem; } .acts .btn { margin-top:0; }
+  .down { display:inline-block; padding-block:.5rem; font-weight:700; }
+  .facts { display:flex; flex-wrap:wrap; gap:.25rem 1.5rem; margin-top:1.25rem; padding:0; list-style:none; font-size:1rem; line-height:1.7; color:#cdeae6; }
+  .land { position:absolute; inset:auto 0 -1px; width:100%; height:13rem; display:block; }
+  .fall { position:absolute; width:1rem; fill:var(--sea); }
+  .d1 { top:9%; right:12%; width:1.75rem; } .d2 { top:56%; right:38%; } .d3 { top:44%; right:8%; width:1.25rem; }
+  .forest { background:linear-gradient(var(--forest), var(--soil)); padding-top:clamp(5rem, 16vh, 9rem); }
+  .trees { display:block; width:100%; height:18rem; margin-top:3rem; fill:#04211f; }
+  .under { --p:0; background-color:var(--rock);
+    background-image:radial-gradient(ellipse 9px 6px at 30% 40%, #262e31 98%, transparent), radial-gradient(ellipse 5px 4px at 70% 65%, #232b2d 98%, transparent), radial-gradient(ellipse 14px 9px at 55% 20%, #1e2628 98%, transparent), radial-gradient(ellipse 4px 3px at 15% 80%, #2a3336 98%, transparent);
+    background-size:197px 183px, 131px 167px, 293px 249px, 89px 113px; min-height:210svh; padding-block:clamp(6rem, 20vh, 11rem) 8rem; overflow:clip; }
+  .under .say.time { position:sticky; top:34svh; margin-top:42svh; }
+  .years { font-size:clamp(4rem, 19vw, 8.5rem); font-weight:700; line-height:1.05; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+  .years small { font-size:.36em; letter-spacing:0; margin-left:.12em; }
+  .spring { background:var(--teal); padding-block:12rem clamp(5rem, 14vh, 8rem); }
+  .edge { position:absolute; inset:-1px 0 auto; width:100%; height:4rem; fill:var(--rock); display:block; }
+  .pool { position:absolute; z-index:1; top:7rem; left:0; width:8rem; margin-left:-4rem; fill:none; stroke:#cdeae6; stroke-width:1.5; overflow:visible; }
+
+  .way, .way svg { position:absolute; left:0; top:0; } .way { z-index:2; width:100%; overflow:hidden; pointer-events:none; }
+  .way path { fill:none; stroke:#cdeae6; stroke-width:2.5; stroke-linecap:round; }
+  .way.dim path { stroke-width:1.5; stroke-dasharray:2 9; opacity:.45; }
+  .me { position:absolute; z-index:2; left:-1.25rem; top:-2.75rem; width:2.5rem; pointer-events:none; }
+  .still .me { display:none; }
+
+  @media (max-width:55.99rem) { .d2, .d3 { display:none; } .d1 { top:54%; right:14%; } }
+  @media (min-width:56rem) {
+    .sky .smu { position:absolute; left:calc(50% + 2.75rem); bottom:3.5rem; width:24rem; margin:0; }
+    .pool { top:6rem; width:18rem; margin-left:-9rem; }
+    .spring { padding-top:15rem; }
+    .say { padding-left:0; }
+    .forest .say, .spring .say { padding-left:calc(50% + 6rem); }
+    .under .say { padding-right:calc(50% + 6rem); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fall { animation:fall 5s ease-in infinite; } .d2 { animation-delay:1.6s; } .d3 { animation-delay:3s; }
+    @keyframes fall { 0% { transform:translateY(-2rem); opacity:0; } 20%, 80% { opacity:1; } 100% { transform:translateY(9rem); opacity:0; } }
+    .arrived ellipse { transform-origin:120px 40px; animation:ring 3.6s ease-out infinite; } .arrived ellipse:nth-child(2) { animation-delay:.9s; } .arrived ellipse:nth-child(3) { animation-delay:1.8s; }
+    @keyframes ring { from { transform:scale(.2); opacity:1; } to { transform:scale(1.15); opacity:0; } }
+  }
+
+  /* 여정 다음 */
+  main > section { padding-block:clamp(3.5rem, 9vw, 5.5rem); }
+  .tint { background:var(--mist); }
+  .part { width:min(100% - 2.5rem, 64rem); margin-inline:auto; }
+  @media (min-width:56rem) {
+    .part.two { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 8fr); column-gap:4rem; align-items:start; } .part.two h2 { margin:0; }
+    .three { grid-template-columns:repeat(3, 1fr); gap:3rem !important; }
+  }
+  .btn { display:inline-block; margin-top:1.75rem; padding:.875rem 1.75rem; border-radius:.625rem; background:var(--teal); color:#fff; font-weight:700; font-size:1.125rem; line-height:1.5; text-decoration:none; }
+  .btn:hover { background:var(--deep); } .btn:focus-visible { outline-color:var(--teal); }
+  .btn.light { background:#fff; color:var(--deep); } .btn.light:hover { background:var(--line); } .btn.light:focus-visible { outline-color:var(--sea); }
+  .three { list-style:none; padding:0; display:grid; gap:2rem; }
+  h3 { font-size:1.1875rem; line-height:1.5; color:var(--deep); margin-bottom:.25rem; }
+  .path { list-style:none; padding:0; margin-top:2.25rem; }
+  .path li { position:relative; padding:0 0 2.25rem 3rem; }
+  .path li::before { content:""; position:absolute; left:.72rem; top:1.4rem; bottom:-.3rem; border-left:2px dashed var(--sea); }
+  .path li:last-child { padding-bottom:0; } .path li:last-child::before { display:none; }
+  .path svg { position:absolute; left:0; top:.1rem; width:1.5rem; fill:var(--teal); } .path .spring-stop svg { fill:var(--tang); }
+  .rain { background:var(--teal); color:#fff; } .rain h2 { color:#fff; }
+  footer { background:var(--deep); color:#fff; padding-block:4rem; }
+  footer .last { margin-top:1.75rem; font-size:1.375rem; font-weight:700; }
+  footer small { display:block; margin-top:2.75rem; font-size:.875rem; line-height:1.7; color:var(--line); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="drop" viewBox="0 0 24 30"><path d="M12 0C8 8 1 12.500 1 19a11 11 0 0 0 22 0C23 12.500 16 8 12 0z"/></symbol><symbol id="smu" viewBox="0 0 24 30"><path d="M12 0C8 8 1 12.500 1 19a11 11 0 0 0 22 0C23 12.500 16 8 12 0z" fill="#fff"/><g fill="#0d3b42"><circle cx="8.200" cy="18.500" r="1.350"/><circle cx="15.800" cy="18.500" r="1.350"/></g><path d="M9.800 21.800Q12 23.700 14.200 21.800" fill="none" stroke="#0d3b42" stroke-width="1.100" stroke-linecap="round"/><g fill="#7cc4bc" opacity=".7"><circle cx="5.700" cy="21.300" r="1.300"/><circle cx="18.300" cy="21.300" r="1.300"/></g></symbol></svg>
+<header class="bar" id="bar">
+  <div class="in">
+    <a class="home" href="#top"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 0C8 8 1 12.500 1 19a11 11 0 0 0 22 0C23 12.500 16 8 12 0z" fill="#fff"/><g fill="#0d3b42"><circle cx="8.200" cy="18.500" r="1.500"/><circle cx="15.800" cy="18.500" r="1.500"/></g></svg><span>물이 되어 <span>걷는 제주</span></span></a>
+    <a class="apply" href="apply.html">사전 신청</a>
+    <button class="open" type="button" aria-expanded="false" aria-controls="menu">메뉴</button>
+    <nav id="menu" aria-label="주요 메뉴"><ul><li><a href="#forest">물길 이야기</a></li><li><a href="#about">다른 점</a></li><li><a href="#course">반나절 코스</a></li><li><a href="#rain">비 오는 날</a></li><li><a href="#care">샘 지키기</a></li></ul></nav>
+  </div>
+</header>
+<script>
+(() => {
+  const bar = document.getElementById('bar'), open = bar.querySelector('.open');
+  const set = on => { bar.classList.toggle('on', on); open.setAttribute('aria-expanded', on); open.textContent = on ? '닫기' : '메뉴'; };
+  bar.classList.add('js');
+  open.onclick = () => set(!bar.classList.contains('on'));
+  bar.querySelector('nav').onclick = e => { if (e.target.closest('a')) set(false); };
+  addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('on')) { set(false); open.focus(); } });
+  document.addEventListener('click', e => { if (!bar.contains(e.target)) set(false); });
+})();
+</script>
+
+<main>
+<div class="journey still" id="journey">
+  <div class="way dim" aria-hidden="true"><svg><path/></svg></div>
+  <div class="way lit" aria-hidden="true"><svg><path/></svg></div>
+  <svg class="me" id="me" viewBox="0 0 24 30" aria-hidden="true"><use href="#smu"/></svg>
+
+  <section class="scene sky" id="top">
+    <svg class="fall d1" viewBox="0 0 24 30" aria-hidden="true"><use href="#drop"/></svg>
+    <svg class="fall d2" viewBox="0 0 24 30" aria-hidden="true"><use href="#drop"/></svg>
+    <svg class="fall d3" viewBox="0 0 24 30" aria-hidden="true"><use href="#drop"/></svg>
+    <div class="say">
+      <p class="brand">숲에서 샘까지, 제주 반나절 걷기 여행</p>
+      <h1>스무 해 전의 비를<br>따라 걷는 제주</h1>
+      <p class="lead">숲에 스민 빗물이 마을의 샘으로 솟기까지, 그 길을 따라 네 시간 남짓 함께 걷습니다.</p>
+      <div class="acts"><a class="btn light" href="apply.html">사전 신청 남기기</a><a class="down" href="#forest">스무 따라가기</a></div>
+      <ul class="facts"><li>제주 조천읍에서 준비 중</li><li>한 번에 최대 12명</li><li>사전 신청은 결제 없음</li></ul>
+    </div>
+    <p class="smu"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#smu"/></svg><span><b>스무</b> 스무 해쯤 전에 내린 비예요. 오래 걸렸지만, 길은 잘 알아요. 천천히 따라오세요.</span></p>
+    <svg class="land" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 160L200 118L415 62L565 14L628 0L660 9L696 0L772 26L935 84L1080 128L1200 152V240H0z" fill="#0b6a66"/>
+      <path d="M0 194L135 176L205 146H260L332 180L560 192L780 182L846 156H892L955 184L1200 200V240H0z" fill="#0a4f4c"/>
+    </svg>
+  </section>
+
+  <section class="scene forest" id="forest">
+    <div class="say">
+      <h2>숲에 스미다</h2>
+      <p>한라산에 비가 내립니다. 빗방울은 이끼를 적시고, 검은 돌 틈으로 사라집니다.</p>
+      <p class="do">우리는 이 숲에서 10분 동안 아무 말 없이 걷습니다.</p>
+      <p class="smu"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#smu"/></svg><span><b>스무</b> 이끼가 푹신하지요? 여기서부터는 저도 조용히 갈게요.</span></p>
+    </div>
+    <svg class="trees" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M18 300V191h8V300z"/><ellipse cx="22" cy="161" rx="46" ry="36"/><ellipse cx="-1" cy="187" rx="32" ry="23"/><ellipse cx="45" cy="181" rx="32" ry="23"/><path d="M73 300V201h8V300z"/><ellipse cx="77" cy="171" rx="51" ry="40"/><ellipse cx="52" cy="197" rx="35" ry="25"/><ellipse cx="102" cy="191" rx="35" ry="25"/><path d="M148 300V164h8V300z"/><ellipse cx="152" cy="134" rx="52" ry="41"/><ellipse cx="126" cy="160" rx="36" ry="26"/><ellipse cx="178" cy="154" rx="36" ry="26"/><path d="M217 300V146h8V300z"/><ellipse cx="221" cy="116" rx="40" ry="32"/><ellipse cx="201" cy="142" rx="28" ry="20"/><ellipse cx="241" cy="136" rx="28" ry="20"/><path d="M288 300V199h8V300z"/><ellipse cx="292" cy="169" rx="47" ry="37"/><ellipse cx="269" cy="195" rx="32" ry="23"/><ellipse cx="315" cy="189" rx="32" ry="23"/><path d="M384 300V202h8V300z"/><ellipse cx="388" cy="172" rx="41" ry="32"/><ellipse cx="368" cy="198" rx="28" ry="20"/><ellipse cx="408" cy="192" rx="28" ry="20"/><path d="M435 300V140h8V300z"/><ellipse cx="439" cy="110" rx="47" ry="37"/><ellipse cx="416" cy="136" rx="32" ry="23"/><ellipse cx="462" cy="130" rx="32" ry="23"/><path d="M505 300V138h8V300z"/><ellipse cx="509" cy="108" rx="37" ry="29"/><ellipse cx="491" cy="134" rx="25" ry="18"/><ellipse cx="527" cy="128" rx="25" ry="18"/><path d="M588 300V130h8V300z"/><ellipse cx="592" cy="100" rx="54" ry="43"/><ellipse cx="565" cy="126" rx="37" ry="27"/><ellipse cx="619" cy="120" rx="37" ry="27"/><path d="M649 300V137h8V300z"/><ellipse cx="653" cy="107" rx="52" ry="41"/><ellipse cx="627" cy="133" rx="36" ry="26"/><ellipse cx="679" cy="127" rx="36" ry="26"/><path d="M743 300V204h8V300z"/><ellipse cx="747" cy="174" rx="41" ry="32"/><ellipse cx="727" cy="200" rx="28" ry="20"/><ellipse cx="767" cy="194" rx="28" ry="20"/><path d="M792 300V139h8V300z"/><ellipse cx="796" cy="109" rx="38" ry="30"/><ellipse cx="777" cy="135" rx="26" ry="19"/><ellipse cx="815" cy="129" rx="26" ry="19"/><path d="M880 300V157h8V300z"/><ellipse cx="884" cy="127" rx="38" ry="30"/><ellipse cx="865" cy="153" rx="26" ry="19"/><ellipse cx="903" cy="147" rx="26" ry="19"/><path d="M968 300V195h8V300z"/><ellipse cx="972" cy="165" rx="52" ry="41"/><ellipse cx="946" cy="191" rx="36" ry="26"/><ellipse cx="998" cy="185" rx="36" ry="26"/><path d="M1025 300V139h8V300z"/><ellipse cx="1029" cy="109" rx="39" ry="31"/><ellipse cx="1010" cy="135" rx="27" ry="19"/><ellipse cx="1048" cy="129" rx="27" ry="19"/><path d="M1084 300V136h8V300z"/><ellipse cx="1088" cy="106" rx="52" ry="41"/><ellipse cx="1062" cy="132" rx="36" ry="26"/><ellipse cx="1114" cy="126" rx="36" ry="26"/><path d="M1162 300V163h8V300z"/><ellipse cx="1166" cy="133" rx="37" ry="29"/><ellipse cx="1148" cy="159" rx="25" ry="18"/><ellipse cx="1184" cy="153" rx="25" ry="18"/><path d="M0 286Q300 268 600 284T1200 278V300H0z" fill="#14191b"/></svg>
+  </section>
+
+  <section class="scene under" id="under">
+    <div class="say">
+      <h2>땅속을 흐르다</h2>
+      <p>아무도 보지 못하는 어둠 속을 오래오래 흐릅니다.</p>
+      <p class="smu"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#smu"/></svg><span><b>스무</b> 어둡지만 괜찮아요. 서두르지 않으면 길이 보여요.</span></p>
+    </div>
+    <div class="say time">
+      <p class="years"><span id="years">22</span><small>년</small></p>
+      <p>제주 지하수의 평균 나이는 스물두 살쯤이라고 합니다. 오늘 만나는 물은, 어쩌면 스무 해 전 누군가의 우산 위로 떨어지던 비일지도 모릅니다.</p>
+    </div>
+  </section>
+
+  <section class="scene spring" id="spring">
+    <svg class="edge" viewBox="0 0 1200 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V30L1080 44L960 26L820 52L690 34L560 58L430 30L300 48L160 24L0 46z"/></svg>
+    <svg class="pool" id="pool" viewBox="0 0 240 80" aria-hidden="true"><ellipse cx="120" cy="40" rx="110" ry="34"/><ellipse cx="120" cy="40" rx="74" ry="23"/><ellipse cx="120" cy="40" rx="38" ry="12"/></svg>
+    <div class="say">
+      <h2>샘으로 솟다</h2>
+      <p>그리고 어느 날, 바닷가 마을에서 맑은 샘으로 솟아오릅니다. 제주 사람들은 그 샘을 용천수라고 부릅니다.</p>
+      <p class="do">긴 길을 지나온 물에 천천히 발을 담급니다.</p>
+      <p class="smu"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#smu"/></svg><span><b>스무</b> 다 왔어요. 여기까지 함께 와 줘서 고마워요.</span></p>
+      <a class="btn light" href="apply.html">사전 신청 남기기</a>
+      <p style="margin-top:.75rem">결제 없이, 일정이 정해지면 알려 드립니다.</p>
+    </div>
+  </section>
+</div>
+
+  <section id="about">
+    <div class="part">
+      <h2>늘 가던 제주와 다른 세 가지</h2>
+      <ul class="three">
+        <li><h3>하나로 이어지는 길</h3><p>숲에서 스며든 비가 마을에서 샘으로 솟습니다. 우리도 그 순서대로 걷습니다.</p></li>
+        <li><h3>사진 대신 남는 소리</h3><p>잎이 흔들리는 소리, 샘이 솟는 소리를 직접 담습니다. 여행 끝에 둘러앉아 함께 들어 봅니다.</p></li>
+        <li><h3>날씨마다 다른 하루</h3><p>맑은 날에는 맑은 날의 숲이, 비 오는 날에는 비 오는 날의 숲이 기다립니다.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tint" id="course">
+    <div class="part two">
+      <h2>물방울의 반나절</h2>
+      <div>
+      <p>최대 열두 명이 네 시간 남짓 함께 걷습니다. 같이 오고 싶은 사람이 있다면 한 번에 신청할 수 있습니다.</p>
+      <ol class="path">
+        <li><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#drop"/></svg><h3>숲 입구</h3><p>물방울 카드 한 장을 받습니다. 휴대폰은 맡겨도 좋고, 소리를 끈 채 품에 지녀도 좋습니다. 이제 당신을 부르는 알림은 울리지 않습니다.</p></li>
+        <li><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#drop"/></svg><h3>곶자왈</h3><p>숲의 소리를 담습니다. 그리고 10분 동안 아무도 말하지 않습니다. 조용해지고 나서야 들리는 것들이 있습니다.</p></li>
+        <li><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#drop"/></svg><h3>마을로 가는 길</h3><p>발아래 어딘가를 흐르고 있을 물의 이야기를 듣습니다.</p></li>
+        <li class="spring-stop"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#drop"/></svg><h3>용천수</h3><p>이 샘 곁에서 살아온 주민의 이야기를 듣고, 천천히 발을 담급니다. 긴 길을 지나온 물과 당신이 만나는 순간입니다.</p></li>
+        <li><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#drop"/></svg><h3>마을</h3><p>다과를 나누며 서로가 담아 온 소리에 귀를 기울입니다. 같은 길을 걸었는데도 저마다 다른 소리를 들었을 겁니다.</p></li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="rain" id="rain">
+    <div class="part two">
+      <h2>비가 오면, 더 좋습니다</h2>
+      <div>
+      <p>여행지에서 만난 비가 반가웠던 적이 있나요? 이 여행에서는 비가 주인공입니다. 약한 비나 안개가 낀 날에는 '빗방울 특별편'을 엽니다. 우비를 입고 젖은 숲에 서서, 방금 내린 비가 긴 여행을 시작하는 모습을 지켜봅니다. 그래도 맑은 날에 걷고 싶다면, 날짜를 한 번 무료로 바꿀 수 있습니다.</p>
+      <p>다만 자연이 거칠어지는 날에는 무리하지 않습니다. 바람이 강하면 마을 실내 프로그램으로 바꾸고, 기상특보가 내려지면 야외 활동을 취소합니다. 이때는 전액 환불받거나 일정을 바꿀 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="care">
+    <div class="part two">
+      <h2>샘이 마르지 않도록</h2>
+      <div>
+      <p>1999년 1,025곳이던 제주의 용천수는 2020년 646곳으로 줄었습니다. 오늘 내린 비가 먼 훗날 솟아오를 자리를 남겨 두고 싶습니다.</p>
+      <p>그래서 매출의 5%를 용천수 보전에 씁니다. 코스와 운영 횟수는 마을 주민과 함께 정하고, 해설을 맡은 주민에게는 매번 보수를 드립니다. 숲에서는 정해진 길로만 걷습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="join">
+    <div class="part two">
+      <h2>이 물길을 함께 걸을까요?</h2>
+      <div>
+      <p>인원과 걷고 싶은 때, 연락처만 남겨 주세요. 결제는 없고, 자리가 바로 확정되지도 않습니다. 날짜와 장소, 참가비가 정해지면 알려 드리겠습니다.</p>
+      <a class="btn" href="apply.html">사전 신청 남기기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="part">
+    <p>지금 조천읍에서 첫 반나절 코스를 준비하고 있습니다. 장소와 일정, 참가비는 마을과 협의를 마친 뒤 알려 드리겠습니다.</p>
+    <p class="last">그때, 물이 되어 함께 걸어요.</p>
+    <small>용천수 수와 지하수 나이: <a href="https://pressian.com/pages/articles/2023112817051222294">프레시안 기고(제주환경운동연합, 2023.12.)</a>에 인용된 수치</small>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const j = document.getElementById('journey'), me = document.getElementById('me'), pool = document.getElementById('pool');
+  const under = document.getElementById('under'), forest = document.getElementById('forest'), years = document.getElementById('years');
+  const lit = j.querySelector('.lit'), ways = [...j.querySelectorAll('.way')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let start = 0, end = 0, x = () => 0, size = '';
+
+  // 화면 너비에 맞춰 빗방울이 지나갈 길을 그립니다. 숲에서는 완만하게, 땅속에서는 크게 휩니다.
+  function build() {
+    const W = j.clientWidth, H = j.offsetHeight, wide = matchMedia('(min-width:56rem)').matches;
+    if (size === W + 'x' + H) return;
+    size = W + 'x' + H;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const mid = wide ? W / 2 : 2.4 * rem, small = wide ? 26 : 7, big = wide ? 62 : 13;
+    const a = under.offsetTop, b = a + under.offsetHeight;
+    start = forest.offsetTop - 5 * rem;
+    const box = pool.getBoundingClientRect();
+    end = box.top + box.height / 2 - j.getBoundingClientRect().top;
+    x = y => {
+      const deep = Math.max(0, Math.min(1, (y - a) / 200, (b - y) / 200)), rest = Math.min(1, (end - y) / 160);
+      return mid + rest * (small + (big - small) * deep) * Math.sin((y - start) / (wide ? 150 : 95));
+    };
+    let d = '';
+    for (let y = start; y < end; y += 12) d += (d ? 'L' : 'M') + x(y).toFixed(1) + ' ' + y.toFixed(1);
+    d += `L${mid} ${end}`;
+    ways.forEach(w => {
+      const svg = w.firstElementChild;
+      svg.setAttribute('width', W); svg.setAttribute('height', H); svg.firstElementChild.setAttribute('d', d);
+      w.style.height = H + 'px';
+    });
+    pool.style.left = mid + 'px';
+  }
+  function move() {
+    const still = calm.matches;
+    j.classList.toggle('still', still);
+    if (still) { lit.style.height = j.offsetHeight + 'px'; years.textContent = 22; return; }
+    const seen = innerHeight * .55 - j.getBoundingClientRect().top;
+    const y = Math.max(start, Math.min(end, seen));
+    lit.style.height = y + 'px';
+    me.style.transform = `translate(${x(y)}px, ${y}px)`;
+    const from = under.offsetTop + innerHeight * .5, to = under.offsetTop + under.offsetHeight - innerHeight * .35;
+    years.textContent = Math.round(22 * Math.max(0, Math.min(1, (y - from) / (to - from))));
+    pool.classList.toggle('arrived', y >= end);
+  }
+  let wait = false;
+  const later = () => { if (!wait) { wait = true; requestAnimationFrame(() => { wait = false; build(); move(); }); } };
+  addEventListener('scroll', later, { passive: true }); addEventListener('resize', later); calm.addEventListener('change', later);
+  new ResizeObserver(later).observe(j);
+  build(); move();
+
+  // 지금 보고 있는 곳을 메뉴에 표시합니다. 여정의 네 장면은 모두 '물길 이야기'입니다.
+  const links = [...document.querySelectorAll('#menu a')], spots = links.map(a => document.querySelector(a.hash));
+  const mark = () => {
+    let now = -1;
+    spots.forEach((el, i) => { if (el.getBoundingClientRect().top <= innerHeight * .35) now = i; });
+    if (document.getElementById('join').getBoundingClientRect().top <= innerHeight * .35) now = -1;
+    links.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  };
+  addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
+})();
+</script>
+</body>
+</html>

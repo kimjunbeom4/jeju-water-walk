@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>사전 신청 (시안) | 물이 되어 걷는 제주</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C11 10 6 15 6 21a10 10 0 0 0 20 0C26 15 21 10 16 2z' fill='%230b7a75'/%3E%3C/svg%3E">
+<style>
+  :root { --ink:#1b2a2e; --deep:#0d3b42; --teal:#0b7a75; --sea:#7cc4bc; --mist:#e8f2f1; --line:#b9d6d2; --edge:#6b8587; --gray:#56676c; --tang:#b84a0c; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; color:var(--ink); background:#fff; font:400 1.0625rem/1.75 "Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif; word-break:keep-all; overflow-wrap:break-word; }
+  .wrap { width:min(100% - 2.5rem, 42rem); margin-inline:auto; }
+  h1, h2, p, dl, dd, ul, fieldset { margin:0; }
+  a { color:inherit; text-underline-offset:.2em; }
+  :focus-visible { outline:3px solid var(--teal); outline-offset:3px; }
+  h1:focus { outline:none; }
+
+  .draft { background:var(--ink); color:#fff; font-size:.9375rem; line-height:1.6; padding-block:.625rem; }
+  /* 위쪽 메뉴 */
+  html { scroll-padding-top:3.75rem; }
+  .bar { position:sticky; top:0; z-index:10; background:var(--deep); color:#fff; border-bottom:1px solid rgb(255 255 255 / .16); }
+  .bar .in { width:min(100% - 2.5rem, 72rem); min-height:3.75rem; margin-inline:auto; display:flex; align-items:center; gap:.75rem; }
+  .bar a { text-decoration:none; }
+  .bar .home { margin-right:auto; display:flex; align-items:center; gap:.5rem; min-height:2.75rem; font-weight:700; font-size:1.0625rem; line-height:1.3; }
+  .bar .home svg { width:1.25rem; height:1.5625rem; flex:none; }
+  .bar .home span span { display:inline-block; }
+  .bar .apply { order:2; padding:.5rem .875rem; border-radius:.5rem; background:#fff; color:var(--deep); font-weight:700; font-size:1rem; line-height:1.5; white-space:nowrap; }
+  .bar .apply:hover { background:var(--line); }
+  .bar .open { order:3; min-height:2.5rem; padding:.4375rem .75rem; border:1.5px solid var(--line); border-radius:.5rem; background:none; color:#fff; font-family:inherit; font-size:1rem; font-weight:700; line-height:1.5; cursor:pointer; }
+  .bar nav ul { margin:0; padding:0; list-style:none; display:flex; }
+  .bar nav a { display:block; padding:.625rem .75rem; font-size:1rem; line-height:1.5; }
+  .bar nav a:hover, .bar nav a[aria-current] { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.5em; }
+  .bar nav a[aria-current] { font-weight:700; }
+  .bar :focus-visible { outline:3px solid #7cc4bc; outline-offset:2px; }
+  @media (min-width:56rem) { .bar .open { display:none; } }
+  @media (max-width:55.99rem) {
+    .bar.js nav { position:absolute; inset:100% 0 auto; background:var(--deep); border-bottom:1px solid rgb(255 255 255 / .16); padding:.25rem 1.25rem 1rem; visibility:hidden; }
+    .bar.js.on nav { visibility:visible; }
+    .bar nav ul { flex-direction:column; } .bar nav li + li { border-top:1px solid rgb(255 255 255 / .16); }
+    .bar nav a { padding:.75rem 0; font-size:1.125rem; }
+  }
+  @media (max-width:22rem) { .bar .home svg { display:none; } .bar .home { font-size:.9375rem; } }
+
+  .top { background:var(--deep); color:#fff; padding-block:1.25rem 2.75rem; }
+  h1 { font-size:clamp(1.75rem, 6vw, 2.5rem); line-height:1.3; letter-spacing:-.01em; margin-top:.75rem; text-wrap:balance; }
+  .top .lead { margin-top:.5rem; color:var(--line); }
+
+  main { padding-block:2.75rem 4.5rem; }
+  fieldset { border:0; padding:0; min-width:0; }
+  .block + .block { margin-top:2.75rem; }
+  legend, .block h2 { padding:0; font-size:1.25rem; font-weight:700; line-height:1.5; color:var(--deep); }
+  .hint { color:var(--gray); font-size:1rem; }
+  .err { color:var(--tang); font-weight:700; font-size:1rem; margin-top:.5rem; }
+
+  .count { display:flex; align-items:center; gap:1rem; margin-top:.75rem; }
+  .count button { width:3rem; height:3rem; border:1.5px solid var(--edge); border-radius:50%; background:#fff; color:var(--deep); font-family:inherit; font-size:1.5rem; font-weight:700; line-height:1; cursor:pointer; }
+  .count button:disabled { color:#a7b5b6; border-color:#cfdadb; cursor:default; }
+  .count output { min-width:4rem; text-align:center; font-size:1.5rem; font-weight:700; }
+
+  .opts { display:grid; gap:.625rem; margin-top:.875rem; }
+  .opt { display:flex; align-items:center; gap:.875rem; padding:.875rem 1rem; border:1.5px solid var(--edge); border-radius:.625rem; cursor:pointer; }
+  .opt:has(input:checked) { border-color:var(--teal); background:var(--mist); box-shadow:inset 0 0 0 1px var(--teal); }
+  .opt:has(input:focus-visible) { outline:3px solid var(--teal); outline-offset:3px; }
+  .opt input { flex:none; width:1.25rem; height:1.25rem; margin:0; accent-color:var(--teal); outline:none; }
+  .opt b { font-weight:700; }
+  .opt .main { flex:1; min-width:0; }
+
+  .field { margin-top:1.125rem; }
+  .field label { display:block; font-weight:700; }
+  .field input { width:100%; min-height:3.125rem; margin-top:.375rem; padding:.5rem .875rem; border:1.5px solid var(--edge); border-radius:.5rem; font:inherit; color:inherit; background:#fff; }
+  [aria-invalid="true"] { border-color:var(--tang) !important; }
+  .privacy { margin:1.5rem 0 .875rem; padding:1rem 1.125rem; background:var(--mist); border-radius:.625rem; font-size:1rem; }
+
+  dl.sum { border-top:1.5px solid var(--deep); }
+  .sum div { display:grid; grid-template-columns:7rem 1fr; gap:1rem; padding-block:.875rem; border-bottom:1px solid var(--line); }
+  .sum dt { color:var(--gray); } .sum dd { font-weight:700; }
+
+  .acts { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:2.5rem; }
+  .btn { min-height:3.25rem; padding:.5rem 1.5rem; border:1.5px solid var(--teal); border-radius:.625rem; background:#fff; color:var(--teal); font-family:inherit; line-height:1.4; font-size:1.0625rem; font-weight:700; cursor:pointer; }
+  .btn.go { background:var(--teal); color:#fff; } .btn.go:hover { background:var(--deep); border-color:var(--deep); }
+  .btn.stop { border-color:var(--tang); color:var(--tang); }
+  .next { padding-left:1.25rem; margin-top:.5rem; } .next li::marker { color:var(--teal); }
+  @media (max-width:30rem) { .acts .btn { flex:1 1 100%; } .sum div { grid-template-columns:5.5rem 1fr; } }
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="in">
+    <a class="home" href="index.html"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 0C8 8 1 12.500 1 19a11 11 0 0 0 22 0C23 12.500 16 8 12 0z" fill="#fff"/><g fill="#0d3b42"><circle cx="8.200" cy="18.500" r="1.500"/><circle cx="15.800" cy="18.500" r="1.500"/></g></svg><span>물이 되어 <span>걷는 제주</span></span></a>
+    <a class="apply" href="apply.html" aria-current="page">사전 신청</a>
+    <button class="open" type="button" aria-expanded="false" aria-controls="menu">메뉴</button>
+    <nav id="menu" aria-label="주요 메뉴"><ul><li><a href="index.html#forest">물길 이야기</a></li><li><a href="index.html#about">다른 점</a></li><li><a href="index.html#course">반나절 코스</a></li><li><a href="index.html#rain">비 오는 날</a></li><li><a href="index.html#care">샘 지키기</a></li></ul></nav>
+  </div>
+</header>
+<script>
+(() => {
+  const bar = document.getElementById('bar'), open = bar.querySelector('.open');
+  const set = on => { bar.classList.toggle('on', on); open.setAttribute('aria-expanded', on); open.textContent = on ? '닫기' : '메뉴'; };
+  bar.classList.add('js');
+  open.onclick = () => set(!bar.classList.contains('on'));
+  bar.querySelector('nav').onclick = e => { if (e.target.closest('a')) set(false); };
+  addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('on')) { set(false); open.focus(); } });
+  document.addEventListener('click', e => { if (!bar.contains(e.target)) set(false); });
+})();
+</script>
+<div class="draft"><div class="wrap"><b>화면 시안</b>입니다. 입력한 내용은 저장되거나 전송되지 않습니다.</div></div>
+
+<header class="top"><div class="wrap">
+  <h1 id="title" tabindex="-1">첫 물길이 열리면 알려 드릴게요</h1>
+  <p class="lead" id="lead"></p>
+</div></header>
+
+<main class="wrap">
+  <noscript><p>이 시안을 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+  <form id="v-apply" novalidate hidden>
+    <div class="block" role="group" aria-labelledby="l-count">
+      <h2 id="l-count">몇 명이 함께 오나요?</h2>
+      <p class="hint">한 사람이 일행 전체를 신청합니다. 나중에 바뀌어도 괜찮습니다.</p>
+      <div class="count">
+        <button type="button" id="minus" aria-label="한 명 줄이기">−</button>
+        <output id="n" aria-live="polite">2명</output>
+        <button type="button" id="plus" aria-label="한 명 늘리기">+</button>
+      </div>
+    </div>
+
+    <fieldset class="block" aria-describedby="e-when">
+      <legend>언제 걷고 싶나요?</legend>
+      <p class="hint">여러 개를 골라도 됩니다. 일정을 정할 때 참고합니다.</p>
+      <div class="opts" id="when">
+        <label class="opt"><input type="checkbox" name="when" value="봄"><span class="main"><b>봄</b> 3~5월</span></label>
+        <label class="opt"><input type="checkbox" name="when" value="여름"><span class="main"><b>여름</b> 6~8월</span></label>
+        <label class="opt"><input type="checkbox" name="when" value="가을"><span class="main"><b>가을</b> 9~11월</span></label>
+        <label class="opt"><input type="checkbox" name="when" value="겨울"><span class="main"><b>겨울</b> 12~2월</span></label>
+        <label class="opt"><input type="checkbox" name="when" value="언제든 좋아요"><span class="main"><b>언제든 좋아요</b></span></label>
+      </div>
+      <p class="err" id="e-when" hidden></p>
+    </fieldset>
+
+    <div class="block">
+      <h2>안내를 받을 분을 알려 주세요</h2>
+      <div class="field"><label for="name">이름</label><input id="name" autocomplete="name" maxlength="30" aria-describedby="e-name"><p class="err" id="e-name" hidden></p></div>
+      <div class="field"><label for="tel">휴대폰 번호</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" aria-describedby="e-tel"><p class="err" id="e-tel" hidden></p></div>
+      <div class="privacy">
+        <p>이름과 휴대폰 번호는 여행 일정을 안내하는 데만 씁니다. 보관 기간은 사전 신청을 열기 전에 정해 여기에 적습니다. 동의하지 않을 수 있지만, 그러면 사전 신청을 할 수 없습니다.</p>
+      </div>
+      <label class="opt"><input type="checkbox" id="agree" aria-describedby="e-agree"><span class="main"><b>개인정보를 받고 쓰는 데 동의합니다 (필수)</b></span></label>
+      <p class="err" id="e-agree" hidden></p>
+    </div>
+    <div class="acts"><button class="btn go">내용 확인하기</button></div>
+  </form>
+
+  <section id="v-check" hidden>
+    <dl class="sum" data-sum></dl>
+    <div class="acts"><button type="button" class="btn go" id="send">사전 신청 남기기</button><button type="button" class="btn" id="edit">고치기</button></div>
+  </section>
+
+  <section id="v-done" hidden>
+    <dl class="sum" data-sum></dl>
+    <div class="block" style="margin-top:2.75rem">
+      <h2>앞으로 이렇게 안내합니다</h2>
+      <ul class="next">
+        <li>마을과 협의를 마치면 날짜, 만나는 장소, 참가비를 휴대폰으로 알려 드립니다.</li>
+        <li>안내를 보고 함께 걸을지 정하면 됩니다. 사전 신청만으로는 자리가 확정되지 않습니다.</li>
+        <li>휴대폰을 맡길지, 소리를 끄고 지닐지는 정식으로 신청할 때 고릅니다.</li>
+      </ul>
+    </div>
+    <div class="acts"><button type="button" class="btn stop" id="to-cancel">사전 신청 취소하기</button></div>
+  </section>
+
+  <section id="v-cancel" hidden>
+    <dl class="sum" data-sum></dl>
+    <p style="margin-top:1.5rem">취소하면 여행 일정 안내를 받지 않습니다. 남긴 이름과 번호도 지웁니다.</p>
+    <div class="acts"><button type="button" class="btn stop" id="cancel">사전 신청 취소하기</button><button type="button" class="btn go" data-back>취소하지 않기</button></div>
+  </section>
+
+  <section id="v-gone" hidden>
+    <p>마음이 바뀌면 언제든 다시 남길 수 있습니다.</p>
+    <div class="acts"><button type="button" class="btn go" id="again">다시 사전 신청하기</button></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const TEXT = {
+    apply: ['첫 물길이 열리면 알려 드릴게요', '스무 해 전의 비를 따라 걷는 반나절을 준비하고 있습니다. 결제 없이 사전 신청을 남겨 주세요.'],
+    check: ['이렇게 남길까요?', '아직 신청되지 않았습니다. 내용을 확인해 주세요.'],
+    done: ['사전 신청을 남겼습니다', '일정이 정해지면 먼저 알려 드리겠습니다.'],
+    cancel: ['사전 신청을 취소할까요?', '아직 취소되지 않았습니다.'],
+    gone: ['사전 신청을 취소했습니다', '다음에 물길에서 만나요.']
+  };
+  const NEEDS = { check: 'draft', done: 'booked', cancel: 'booked' }, ANY = '언제든 좋아요';
+  let count = 2, draft = null, booked = null, gone = false;
+
+  const whens = () => [...document.querySelectorAll('[name="when"]:checked')].map(e => e.value);
+
+  function setErr(id, msg, input) {
+    $(id).textContent = msg; $(id).hidden = !msg;
+    if (input) input.setAttribute('aria-invalid', String(!!msg));
+  }
+  function setCount(n) {
+    count = n;
+    $('n').textContent = n + '명';
+    $('minus').disabled = n === 1; $('plus').disabled = n === 12;
+  }
+  function drawSum(b) {
+    const rows = [['인원', b.people + '명'], ['희망 시기', b.when.join(', ')], ['이름', b.name], ['연락처', b.tel], ['결제', '없음']];
+    document.querySelectorAll('[data-sum]').forEach(dl => dl.replaceChildren(...rows.map(([k, v]) => {
+      const div = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = k; dd.textContent = v; div.append(dt, dd); return div;
+    })));
+  }
+  function render(first) {
+    let v = location.hash.slice(1), need = NEEDS[v];
+    // 신청하지 않고 주소로 들어오거나, 신청을 마친 뒤 뒤로 가면 맞는 화면으로 보냅니다.
+    if (!TEXT[v] || (v === 'gone' && !gone) || (need === 'draft' && !draft) || (need === 'booked' && !booked)) v = booked ? 'done' : 'apply';
+    if (v === 'apply' && booked) v = 'done';
+    need = NEEDS[v];
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    for (const k in TEXT) $('v-' + k).hidden = k !== v;
+    $('title').textContent = TEXT[v][0]; $('lead').textContent = TEXT[v][1];
+    document.title = TEXT[v][0] + ' (시안) | 물이 되어 걷는 제주';
+    if (need) drawSum(need === 'draft' ? draft : booked);
+    if (!first) { scrollTo(0, 0); $('title').focus({ preventScroll: true }); }
+  }
+  const go = v => { if (location.hash === '#' + v) render(); else location.hash = v; };
+
+  $('minus').onclick = () => setCount(count - 1);
+  $('plus').onclick = () => setCount(count + 1);
+  $('tel').oninput = e => {
+    if (e.target.selectionStart !== e.target.value.length) return;
+    const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+    e.target.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+  };
+  $('v-apply').addEventListener('change', e => {
+    if (e.target.name === 'when' && e.target.checked)
+      document.querySelectorAll('[name="when"]').forEach(x => { if ((x.value === ANY) !== (e.target.value === ANY)) x.checked = false; });
+    const id = e.target.name === 'when' ? 'e-when' : { agree:'e-agree', name:'e-name', tel:'e-tel' }[e.target.id];
+    if (id) setErr(id, '', e.target.name === 'when' ? null : e.target);
+  });
+  $('v-apply').onsubmit = e => {
+    e.preventDefault();
+    const name = $('name').value.trim(), digits = $('tel').value.replace(/\D/g, ''), when = whens();
+    setErr('e-when', when.length ? '' : '걷고 싶은 때를 골라 주세요.');
+    setErr('e-name', name ? '' : '이름을 적어 주세요.', $('name'));
+    setErr('e-tel', !digits ? '휴대폰 번호를 적어 주세요.' : /^01\d{8,9}$/.test(digits) ? '' : '번호를 다시 확인해 주세요. 예: 010-0000-0000', $('tel'));
+    setErr('e-agree', $('agree').checked ? '' : '동의해야 사전 신청을 남길 수 있습니다.', $('agree'));
+    const bad = [['e-when', '[name=when]'], ['e-name', '#name'], ['e-tel', '#tel'], ['e-agree', '#agree']].find(([id]) => !$(id).hidden);
+    if (bad) { const el = document.querySelector(bad[1]); el.focus(); el.scrollIntoView({ block: 'center' }); return; }
+    draft = { people: count, when, name, tel: digits.replace(/^(\d{3})(\d+)(\d{4})$/, '$1-$2-$3') };
+    go('check');
+  };
+  $('edit').onclick = () => go('apply');
+  $('send').onclick = () => { booked = draft; draft = null; go('done'); };
+  $('to-cancel').onclick = () => go('cancel');
+  document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => go('done'));
+  $('cancel').onclick = () => { booked = null; gone = true; $('v-apply').reset(); setCount(2); go('gone'); };
+  $('again').onclick = () => go('apply');
+
+  addEventListener('hashchange', () => render());
+  setCount(2); render(true);
+})();
+</script>
+</body>
+</html>

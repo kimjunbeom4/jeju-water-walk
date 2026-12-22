@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>여행 신청 (시안) | 물이 되어 걷는 제주</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C11 10 6 15 6 21a10 10 0 0 0 20 0C26 15 21 10 16 2z' fill='%230b7a75'/%3E%3C/svg%3E">
+<style>
+  :root { --ink:#1b2a2e; --deep:#0d3b42; --teal:#0b7a75; --sea:#7cc4bc; --mist:#e8f2f1; --line:#b9d6d2; --edge:#6b8587; --gray:#56676c; --tang:#b84a0c; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; color:var(--ink); background:#fff; font:400 1.0625rem/1.75 "Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif; word-break:keep-all; overflow-wrap:break-word; }
+  .wrap { width:min(100% - 2.5rem, 42rem); margin-inline:auto; }
+  h1, h2, p, dl, dd, ul, fieldset { margin:0; }
+  a { color:inherit; text-underline-offset:.2em; }
+  :focus-visible { outline:3px solid var(--teal); outline-offset:3px; }
+  h1:focus { outline:none; }
+
+  .draft { background:var(--ink); color:#fff; font-size:.9375rem; line-height:1.6; padding-block:.625rem; }
+  .top { background:var(--deep); color:#fff; padding-block:1.25rem 2.75rem; }
+  .top a { display:inline-block; padding-block:.5rem; }
+  .top a:focus-visible { outline-color:var(--sea); }
+  h1 { font-size:clamp(1.75rem, 6vw, 2.5rem); line-height:1.3; letter-spacing:-.01em; margin-top:1.25rem; text-wrap:balance; }
+  .top .lead { margin-top:.5rem; color:var(--line); }
+
+  main { padding-block:2.75rem 4.5rem; }
+  fieldset { border:0; padding:0; min-width:0; }
+  .block + .block { margin-top:2.75rem; }
+  legend, .block h2 { padding:0; font-size:1.25rem; font-weight:700; line-height:1.5; color:var(--deep); }
+  .hint { color:var(--gray); font-size:1rem; }
+  .err { color:var(--tang); font-weight:700; font-size:1rem; margin-top:.5rem; }
+
+  .count { display:flex; align-items:center; gap:1rem; margin-top:.75rem; }
+  .count button { width:3rem; height:3rem; border:1.5px solid var(--edge); border-radius:50%; background:#fff; color:var(--deep); font-family:inherit; font-size:1.5rem; font-weight:700; line-height:1; cursor:pointer; }
+  .count button:disabled { color:#a7b5b6; border-color:#cfdadb; cursor:default; }
+  .count output { min-width:4rem; text-align:center; font-size:1.5rem; font-weight:700; }
+
+  .opts { display:grid; gap:.625rem; margin-top:.875rem; }
+  .opt { display:flex; align-items:center; gap:.875rem; padding:.875rem 1rem; border:1.5px solid var(--edge); border-radius:.625rem; cursor:pointer; }
+  .opt:has(input:checked) { border-color:var(--teal); background:var(--mist); box-shadow:inset 0 0 0 1px var(--teal); }
+  .opt:has(input:disabled) { border-color:#cfdadb; background:#f5f7f7; color:var(--gray); cursor:default; }
+  .opt:has(input:focus-visible) { outline:3px solid var(--teal); outline-offset:3px; }
+  .opt input { flex:none; width:1.25rem; height:1.25rem; margin:0; accent-color:var(--teal); outline:none; }
+  .opt b { font-weight:700; }
+  .opt .main { flex:1; min-width:0; }
+  .opt small { display:block; font-size:.9375rem; line-height:1.5; color:var(--gray); }
+  .opt .seat { flex:none; font-size:.9375rem; font-weight:700; color:var(--teal); }
+  .opt:has(input:disabled) .seat { color:var(--gray); }
+
+  .field { margin-top:1.125rem; }
+  .field label { display:block; font-weight:700; }
+  .field input { width:100%; min-height:3.125rem; margin-top:.375rem; padding:.5rem .875rem; border:1.5px solid var(--edge); border-radius:.5rem; font:inherit; color:inherit; background:#fff; }
+  [aria-invalid="true"] { border-color:var(--tang) !important; }
+  .privacy { margin:1.5rem 0 .875rem; padding:1rem 1.125rem; background:var(--mist); border-radius:.625rem; font-size:1rem; }
+
+  dl.sum { border-top:1.5px solid var(--deep); }
+  .sum div { display:grid; grid-template-columns:7rem 1fr; gap:1rem; padding-block:.875rem; border-bottom:1px solid var(--line); }
+  .sum dt { color:var(--gray); } .sum dd { font-weight:700; }
+
+  .acts { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:2.5rem; }
+  .btn { min-height:3.25rem; padding:.5rem 1.5rem; border:1.5px solid var(--teal); border-radius:.625rem; background:#fff; color:var(--teal); font-family:inherit; line-height:1.4; font-size:1.0625rem; font-weight:700; cursor:pointer; }
+  .btn.go { background:var(--teal); color:#fff; } .btn.go:hover { background:var(--deep); border-color:var(--deep); }
+  .btn.stop { border-color:var(--tang); color:var(--tang); }
+  .next { padding-left:1.25rem; margin-top:.5rem; } .next li::marker { color:var(--teal); }
+  .note { margin-bottom:2rem; padding:1rem 1.125rem; background:var(--mist); border-radius:.625rem; font-weight:700; color:var(--deep); }
+  @media (max-width:30rem) { .acts .btn { flex:1 1 100%; } .sum div { grid-template-columns:5.5rem 1fr; } }
+</style>
+</head>
+<body>
+<div class="draft"><div class="wrap"><b>화면 시안</b>입니다. 날짜와 남은 자리는 예시이고, 입력한 내용은 저장되거나 전송되지 않습니다.</div></div>
+
+<header class="top"><div class="wrap">
+  <a href="https://kimjunbeom4.github.io/jeju-water-walk/">물이 되어 걷는 제주</a>
+  <h1 id="title" tabindex="-1">함께 걸을 날을 골라 주세요</h1>
+  <p class="lead" id="lead"></p>
+</div></header>
+
+<main class="wrap">
+  <noscript><p>이 시안을 보려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+  <form id="v-apply" novalidate hidden>
+    <div class="block" role="group" aria-labelledby="l-count">
+      <h2 id="l-count">몇 명이 함께 오나요?</h2>
+      <p class="hint">한 사람이 일행 전체를 신청합니다. 한 번에 최대 12명입니다.</p>
+      <div class="count">
+        <button type="button" id="minus" aria-label="한 명 줄이기">−</button>
+        <output id="n" aria-live="polite">2명</output>
+        <button type="button" id="plus" aria-label="한 명 늘리기">+</button>
+      </div>
+    </div>
+
+    <fieldset class="block" aria-describedby="e-date">
+      <legend>언제 걸을까요?</legend>
+      <p class="hint">오전 9시에 시작해 네 시간 남짓 걷습니다.</p>
+      <div class="opts" id="dates"></div>
+      <p class="err" id="e-date" hidden></p>
+    </fieldset>
+
+    <fieldset class="block" aria-describedby="e-phone">
+      <legend>걷는 동안 휴대폰은 어떻게 할까요?</legend>
+      <p class="hint">마음이 바뀌면 당일에 다시 고를 수 있습니다.</p>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="phone" value="모두 맡기기"><span class="main"><b>모두 맡기기</b><small>숲 입구에서 맡기고, 마친 뒤 돌려받습니다</small></span></label>
+        <label class="opt"><input type="radio" name="phone" value="모두 무음으로 지니기"><span class="main"><b>모두 무음으로 지니기</b><small>소리를 끄고 가지고 걷습니다</small></span></label>
+        <label class="opt"><input type="radio" name="phone" value="당일에 각자 고르기"><span class="main"><b>당일에 각자 고르기</b><small>일행마다 다르게 할 수 있습니다</small></span></label>
+      </div>
+      <p class="err" id="e-phone" hidden></p>
+    </fieldset>
+
+    <div class="block">
+      <h2>안내를 받을 분을 알려 주세요</h2>
+      <div class="field"><label for="name">대표자 이름</label><input id="name" autocomplete="name" maxlength="30" aria-describedby="e-name"><p class="err" id="e-name" hidden></p></div>
+      <div class="field"><label for="tel">휴대폰 번호</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" aria-describedby="e-tel"><p class="err" id="e-tel" hidden></p></div>
+      <div class="privacy">
+        <p>이름과 휴대폰 번호는 신청 확인과 일정 안내에만 씁니다. 보관 기간은 신청을 열기 전에 정해 여기에 적습니다. 동의하지 않을 수 있지만, 그러면 신청할 수 없습니다.</p>
+      </div>
+      <label class="opt"><input type="checkbox" id="agree" aria-describedby="e-agree"><span class="main"><b>개인정보를 받고 쓰는 데 동의합니다 (필수)</b></span></label>
+      <p class="err" id="e-agree" hidden></p>
+    </div>
+    <div class="acts"><button class="btn go">신청 내용 확인하기</button></div>
+  </form>
+
+  <section id="v-check" hidden>
+    <dl class="sum" data-sum></dl>
+    <div class="acts"><button type="button" class="btn go" id="send">이대로 신청하기</button><button type="button" class="btn" id="edit">고치기</button></div>
+  </section>
+
+  <section id="v-done" hidden>
+    <p class="note" id="done-note" role="status" hidden></p>
+    <dl class="sum" data-sum></dl>
+    <div class="block" style="margin-top:2.75rem">
+      <h2>걷기 전에 알아 두세요</h2>
+      <ul class="next">
+        <li>약한 비나 안개가 낀 날에는 우비를 입고 '빗방울 특별편'으로 걷습니다.</li>
+        <li>날짜는 한 번 무료로 바꿀 수 있습니다.</li>
+        <li>기상특보로 야외 활동을 취소하면 전액 환불받거나 일정을 바꿀 수 있습니다.</li>
+      </ul>
+    </div>
+    <div class="acts"><button type="button" class="btn" id="to-change">날짜 바꾸기</button><button type="button" class="btn stop" id="to-cancel">신청 취소하기</button></div>
+    <p class="hint" id="used" style="margin-top:.75rem" hidden>무료 날짜 변경을 이미 사용했습니다.</p>
+  </section>
+
+  <form id="v-change" novalidate hidden>
+    <p class="note" id="now"></p>
+    <fieldset class="block" aria-describedby="e-new">
+      <legend>새 날짜</legend>
+      <div class="opts" id="newdates"></div>
+      <p class="err" id="e-new" hidden></p>
+    </fieldset>
+    <div class="acts"><button class="btn go">이 날짜로 바꾸기</button><button type="button" class="btn" data-back>바꾸지 않기</button></div>
+  </form>
+
+  <section id="v-cancel" hidden>
+    <dl class="sum" data-sum></dl>
+    <p style="margin-top:1.5rem">취소하면 일행 모두의 자리가 사라집니다. 취소 수수료 기준은 참가비와 함께 정해 안내합니다.</p>
+    <div class="acts"><button type="button" class="btn stop" id="cancel">신청 취소하기</button><button type="button" class="btn go" data-back>취소하지 않기</button></div>
+  </section>
+
+  <section id="v-gone" hidden>
+    <p>취소한 일행의 자리는 다른 분이 신청할 수 있습니다.</p>
+    <div class="acts"><button type="button" class="btn go" id="again">다시 신청하기</button></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // 예시 날짜와 남은 자리. 실제 일정이 정해지면 바꿉니다.
+  const DATES = [['2027-03-06', 8], ['2027-03-13', 2], ['2027-03-20', 0], ['2027-03-27', 12]];
+  const TEXT = {
+    apply: ['함께 걸을 날을 골라 주세요', '참가비와 만나는 장소는 마을과 협의한 뒤 안내합니다.'],
+    check: ['이렇게 신청할까요?', '아직 신청되지 않았습니다. 내용을 확인해 주세요.'],
+    done: ['신청을 마쳤습니다', '그날, 물이 되어 함께 걸어요.'],
+    change: ['날짜를 바꿀까요?', '무료 변경은 한 번만 할 수 있습니다.'],
+    cancel: ['신청을 취소할까요?', '아직 취소되지 않았습니다.'],
+    gone: ['신청을 취소했습니다', '다음에 물길에서 만나요.']
+  };
+  const NEEDS = { check: 'draft', done: 'booked', change: 'booked', cancel: 'booked' };
+  let count = 2, draft = null, booked = null, note = '', gone = false;
+
+  const label = d => new Date(d + 'T00:00').toLocaleDateString('ko-KR', { year:'numeric', month:'long', day:'numeric' }) + ` (${'일월화수목금토'[new Date(d + 'T00:00').getDay()]})`;
+  const picked = name => document.querySelector(`input[name="${name}"]:checked`)?.value || '';
+
+  function drawDates(box, name, people, current) {
+    const was = picked(name);
+    box.replaceChildren(...DATES.map(([d, left]) => {
+      const el = document.createElement('label'), off = left < people || d === current;
+      el.className = 'opt';
+      el.innerHTML = '<input type="radio"><span class="main"><b></b></span><span class="seat"></span>';
+      const input = el.querySelector('input');
+      Object.assign(input, { name, value: d, disabled: off, checked: d === was && !off });
+      el.querySelector('b').textContent = label(d);
+      el.querySelector('.seat').textContent = d === current ? '지금 날짜' : left === 0 ? '마감' : off ? `${left}자리, 부족` : `${left}자리 남음`;
+      return el;
+    }));
+    return was && !picked(name);
+  }
+  function setErr(id, msg, input) {
+    $(id).textContent = msg; $(id).hidden = !msg;
+    if (input) input.setAttribute('aria-invalid', String(!!msg));
+  }
+  function setCount(n) {
+    count = n;
+    $('n').textContent = n + '명';
+    $('minus').disabled = n === 1; $('plus').disabled = n === 12;
+    if (drawDates($('dates'), 'date', n)) setErr('e-date', `고른 날짜에 ${n}명이 함께할 자리가 없습니다. 다른 날짜를 골라 주세요.`);
+    else if (picked('date')) setErr('e-date', '');
+  }
+  function drawSum(b) {
+    const rows = [['날짜', label(b.date)], ['시간', '오전 9시부터 네 시간 남짓'], ['인원', b.people + '명'], ['휴대폰', b.phone], ['대표자', b.name], ['연락처', b.tel], ['참가비', '협의 후 안내']];
+    document.querySelectorAll('[data-sum]').forEach(dl => dl.replaceChildren(...rows.map(([k, v]) => {
+      const div = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = k; dd.textContent = v; div.append(dt, dd); return div;
+    })));
+  }
+  function render(first) {
+    let v = location.hash.slice(1), need = NEEDS[v];
+    // 신청하지 않고 주소로 들어오거나, 신청을 마친 뒤 뒤로 가면 맞는 화면으로 보냅니다.
+    if (!TEXT[v] || (v === 'gone' && !gone) || (need === 'draft' && !draft) || (need === 'booked' && !booked)) v = booked ? 'done' : 'apply';
+    if (v === 'apply' && booked) v = 'done';
+    if (v === 'change' && booked.changed) v = 'done';
+    need = NEEDS[v];
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    for (const k in TEXT) $('v-' + k).hidden = k !== v;
+    $('title').textContent = TEXT[v][0]; $('lead').textContent = TEXT[v][1];
+    document.title = TEXT[v][0] + ' (시안) | 물이 되어 걷는 제주';
+    if (need) drawSum(need === 'draft' ? draft : booked);
+    if (v === 'done') {
+      $('done-note').textContent = note; $('done-note').hidden = !note;
+      $('to-change').hidden = booked.changed; $('used').hidden = !booked.changed;
+    }
+    if (v === 'change') {
+      $('now').textContent = `지금 날짜: ${label(booked.date)}, ${booked.people}명`;
+      $('newdates').replaceChildren(); drawDates($('newdates'), 'newdate', booked.people, booked.date); setErr('e-new', '');
+    }
+    if (!first) { scrollTo(0, 0); $('title').focus({ preventScroll: true }); }
+  }
+  const go = v => { if (location.hash === '#' + v) render(); else location.hash = v; };
+
+  $('minus').onclick = () => setCount(count - 1);
+  $('plus').onclick = () => setCount(count + 1);
+  $('tel').oninput = e => {
+    if (e.target.selectionStart !== e.target.value.length) return;
+    const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+    e.target.value = d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+  };
+  $('v-apply').addEventListener('change', e => {
+    const id = { date:'e-date', phone:'e-phone' }[e.target.name] || { agree:'e-agree', name:'e-name', tel:'e-tel' }[e.target.id];
+    if (id) setErr(id, '', e.target.type === 'radio' ? null : e.target);
+  });
+  $('v-apply').onsubmit = e => {
+    e.preventDefault();
+    const name = $('name').value.trim(), digits = $('tel').value.replace(/\D/g, ''), date = picked('date'), phone = picked('phone');
+    setErr('e-date', date ? '' : '날짜를 골라 주세요.');
+    setErr('e-phone', phone ? '' : '휴대폰을 어떻게 할지 골라 주세요.');
+    setErr('e-name', name ? '' : '대표자 이름을 적어 주세요.', $('name'));
+    setErr('e-tel', !digits ? '휴대폰 번호를 적어 주세요.' : /^01\d{8,9}$/.test(digits) ? '' : '번호를 다시 확인해 주세요. 예: 010-0000-0000', $('tel'));
+    setErr('e-agree', $('agree').checked ? '' : '동의해야 신청할 수 있습니다.', $('agree'));
+    const bad = [['e-date', '#dates input:enabled'], ['e-phone', '[name=phone]'], ['e-name', '#name'], ['e-tel', '#tel'], ['e-agree', '#agree']].find(([id]) => !$(id).hidden);
+    if (bad) { const el = document.querySelector(bad[1]); el.focus(); el.scrollIntoView({ block: 'center' }); return; }
+    draft = { people: count, date, phone, name, tel: digits.replace(/^(\d{3})(\d+)(\d{4})$/, '$1-$2-$3'), changed: false };
+    go('check');
+  };
+  $('edit').onclick = () => go('apply');
+  $('send').onclick = () => { booked = draft; draft = null; note = ''; go('done'); };
+  $('to-change').onclick = () => go('change');
+  $('to-cancel').onclick = () => go('cancel');
+  document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => go('done'));
+  $('newdates').onchange = () => setErr('e-new', '');
+  $('v-change').onsubmit = e => {
+    e.preventDefault();
+    const d = picked('newdate');
+    if (!d) { setErr('e-new', '새 날짜를 골라 주세요.'); document.querySelector('#newdates input:enabled')?.focus(); return; }
+    booked.date = d; booked.changed = true; note = `날짜를 바꿨습니다. 새 날짜는 ${label(d)}입니다.`; go('done');
+  };
+  $('cancel').onclick = () => { booked = null; gone = true; $('v-apply').reset(); setCount(2); go('gone'); };
+  $('again').onclick = () => go('apply');
+
+  addEventListener('hashchange', () => render());
+  setCount(2); render(true);
+})();
+</script>
+</body>
+</html>
