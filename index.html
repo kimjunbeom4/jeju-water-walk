@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>물이 되어 걷는 제주</title>
+<meta name="description" content="한라산에 내린 빗방울을 따라 바닷가 마을의 샘까지 걷는 반나절 여행을 준비하고 있습니다.">
+<meta property="og:title" content="물이 되어 걷는 제주">
+<meta property="og:description" content="스무 해 전의 비를 만나러 갑니다">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kimjunbeom4.github.io/jeju-water-walk/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C11 10 6 15 6 21a10 10 0 0 0 20 0C26 15 21 10 16 2z' fill='%230b7a75'/%3E%3C/svg%3E">
+<style>
+  :root { --ink:#1b2a2e; --deep:#0d3b42; --teal:#0b7a75; --sea:#7cc4bc; --mist:#e8f2f1; --line:#b9d6d2; --gray:#56676c; --tang:#c65412; }
+  * { box-sizing: border-box; }
+  body { margin:0; color:var(--ink); background:#fff; font:400 1.0625rem/1.85 "Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif; word-break:keep-all; overflow-wrap:break-word; }
+  .wrap { width:min(100% - 2.5rem, 42rem); margin-inline:auto; }
+  h1, h2, h3, p, ol, ul { margin:0; }
+  h2 { font-size:clamp(1.5rem, 4.5vw, 2rem); line-height:1.4; color:var(--deep); margin-bottom:1.75rem; text-wrap:balance; }
+  p + p { margin-top:1.25rem; }
+  section { padding-block:clamp(3.5rem, 9vw, 5.5rem); }
+
+  .hero { position:relative; background:var(--deep); color:#fff; min-height:min(44rem, 92svh); padding:clamp(4rem, 13vh, 8rem) 0 15rem; overflow:hidden; }
+  .hero h1 { font-size:clamp(2.4rem, 9vw, 4.25rem); line-height:1.2; letter-spacing:-.02em; }
+  .hero p { margin-top:1.25rem; font-size:clamp(1.125rem, 3.5vw, 1.375rem); color:var(--line); }
+  .hero .land { position:absolute; inset:auto 0 0; width:100%; height:15rem; display:block; }
+  .drop { position:absolute; width:1rem; fill:var(--sea); }
+  .d1 { top:12%; right:14%; width:2rem; } .d2 { top:27%; right:27%; } .d3 { top:36%; right:9%; width:1.3rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .drop { animation:fall 5s ease-in infinite; } .d2 { animation-delay:1.6s; } .d3 { animation-delay:3s; }
+    @keyframes fall { 0% { transform:translateY(-2rem); opacity:0; } 20% { opacity:1; } 80% { opacity:1; } 100% { transform:translateY(9rem); opacity:0; } }
+  }
+
+  .ask { margin-block:2.5rem; font-size:clamp(1.25rem, 4vw, 1.5rem); font-weight:700; line-height:1.6; color:var(--teal); }
+  .tint { background:var(--mist); }
+
+  .three { list-style:none; padding:0; display:grid; gap:2rem; }
+  h3 { font-size:1.1875rem; line-height:1.5; color:var(--deep); margin-bottom:.25rem; }
+
+  .path { list-style:none; padding:0; margin-top:2.25rem; }
+  .path li { position:relative; padding:0 0 2.25rem 3rem; }
+  .path li::before { content:""; position:absolute; left:.72rem; top:1.4rem; bottom:-.3rem; border-left:2px dashed var(--sea); }
+  .path li:last-child { padding-bottom:0; } .path li:last-child::before { display:none; }
+  .path svg { position:absolute; left:0; top:.1rem; width:1.5rem; fill:var(--teal); }
+  .path .spring svg { fill:var(--tang); }
+
+  .rain { background:var(--teal); color:#fff; } .rain h2 { color:#fff; }
+  .minds { padding-left:1.25rem; } .minds li + li { margin-top:.75rem; } .minds li::marker { color:var(--teal); }
+
+  footer { background:var(--deep); color:#fff; padding-block:4rem; }
+  footer .last { margin-top:1.75rem; font-size:1.375rem; font-weight:700; }
+  footer small { display:block; margin-top:2.75rem; font-size:.875rem; line-height:1.7; color:var(--line); }
+  a { color:inherit; text-underline-offset:.2em; } a:focus-visible { outline:3px solid var(--sea); outline-offset:3px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="drop" viewBox="0 0 24 30"><path d="M12 0C8 8 1 12.500 1 19a11 11 0 0 0 22 0C23 12.500 16 8 12 0z"/></symbol></svg>
+
+<header class="hero">
+  <svg class="drop d1" viewBox="0 0 24 30" aria-hidden="true"><use href="#drop"/></svg>
+  <svg class="drop d2" viewBox="0 0 24 30" aria-hidden="true"><use href="#drop"/></svg>
+  <svg class="drop d3" viewBox="0 0 24 30" aria-hidden="true"><use href="#drop"/></svg>
+  <div class="wrap">
+    <h1>물이 되어<br>걷는 제주</h1>
+    <p>스무 해 전의 비를 만나러 갑니다</p>
+  </div>
+  <svg class="land" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 160L200 118L415 62L565 14L628 0L660 9L696 0L772 26L935 84L1080 128L1200 152V240H0z" fill="#0b7a75"/>
+    <path d="M0 194L135 176L205 146H260L332 180L560 192L780 182L846 156H892L955 184L1200 200V240H0z" fill="#7cc4bc"/>
+  </svg>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <p>한라산에 비가 내립니다. 빗방울은 이끼를 적시고, 검은 돌 틈으로 사라집니다. 아무도 보지 못하는 땅속을 오래오래 흐르다가, 어느 날 바닷가 마을에서 맑은 샘으로 솟아오릅니다.</p>
+      <p>제주 사람들은 그 샘을 용천수라고 부릅니다. 제주 지하수의 평균 나이는 스물두 살쯤이라고 합니다. 오늘 당신의 발끝에 닿은 물은, 어쩌면 스무 해 전 누군가의 우산 위로 떨어지던 비일지도 모릅니다.</p>
+      <p class="ask">그때 당신은 어디에서 무엇을 하고 있었나요?</p>
+      <p>「물이 되어 걷는 제주」는 그 비가 지나온 길을 따라 걷는 여행입니다. 서두르지 않아도 됩니다. 물도 천천히 왔으니까요.</p>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap">
+      <h2>이 여행이 건네는 세 가지</h2>
+      <ul class="three">
+        <li><h3>하나로 이어지는 길</h3><p>숲에서 스며든 비가 마을에서 샘으로 솟습니다. 우리도 그 순서대로 걷습니다.</p></li>
+        <li><h3>사진 대신 남는 소리</h3><p>잎이 흔들리는 소리, 샘이 솟는 소리를 직접 담습니다. 여행 끝에 둘러앉아 함께 들어 봅니다.</p></li>
+        <li><h3>날씨마다 다른 하루</h3><p>맑은 날에는 맑은 날의 숲이, 비 오는 날에는 비 오는 날의 숲이 기다립니다.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>물방울의 반나절</h2>
+      <p>최대 열두 명이 네 시간 남짓 함께 걷습니다.</p>
+      <ol class="path">
+        <li><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#drop"/></svg><h3>숲 입구</h3><p>물방울 카드 한 장을 받고 휴대폰을 맡깁니다. 이제 당신을 부르는 알림은 없습니다.</p></li>
+        <li><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#drop"/></svg><h3>곶자왈</h3><p>숲의 소리를 담습니다. 그리고 10분 동안 아무도 말하지 않습니다. 조용해지고 나서야 들리는 것들이 있습니다.</p></li>
+        <li><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#drop"/></svg><h3>마을로 가는 길</h3><p>발아래 어딘가를 흐르고 있을 물의 이야기를 듣습니다.</p></li>
+        <li class="spring"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#drop"/></svg><h3>용천수</h3><p>이 샘 곁에서 살아온 주민의 이야기를 듣고, 천천히 발을 담급니다. 긴 길을 지나온 물과 당신이 만나는 순간입니다.</p></li>
+        <li><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#drop"/></svg><h3>마을</h3><p>다과를 나누며 서로가 담아 온 소리에 귀를 기울입니다. 같은 길을 걸었는데도 저마다 다른 소리를 들었을 겁니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="rain">
+    <div class="wrap">
+      <h2>비가 오면, 더 좋습니다</h2>
+      <p>여행지에서 만난 비가 반가웠던 적이 있나요? 이 여행에서는 비가 주인공입니다. 약한 비나 안개가 낀 날에는 '빗방울 특별편'을 엽니다. 우비를 입고 젖은 숲에 서서, 방금 내린 비가 긴 여행을 시작하는 모습을 지켜봅니다.</p>
+      <p>다만 자연이 거칠어지는 날에는 무리하지 않습니다. 바람이 강하면 마을 실내 프로그램으로 바꾸고, 기상특보가 내려지면 야외 활동을 취소합니다. 이때는 전액 환불받거나 일정을 바꿀 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>이런 마음이라면</h2>
+      <ul class="minds">
+        <li>제주를 여러 번 다녀왔지만, 아직 만나지 못한 제주가 있을 것 같다면</li>
+        <li>잠시 휴대폰을 내려놓고 조용히 쉬고 싶다면</li>
+        <li>아이의 손을 잡고 비가 어디로 가는지 함께 따라가 보고 싶다면</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap">
+      <h2>샘이 마르지 않도록</h2>
+      <p>1999년 1,025곳이던 제주의 용천수는 2020년 646곳으로 줄었습니다. 오늘 내린 비가 먼 훗날 솟아오를 자리를 남겨 두고 싶습니다.</p>
+      <p>그래서 매출의 5%를 용천수 보전에 씁니다. 코스와 운영 횟수는 마을 주민과 함께 정하고, 해설을 맡은 주민에게는 매번 보수를 드립니다. 숲에서는 정해진 길로만 걷습니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>지금 조천읍에서 첫 반나절 코스를 준비하고 있습니다. 장소와 일정, 참가비는 마을과 협의를 마친 뒤 알려 드리겠습니다.</p>
+    <p class="last">그때, 물이 되어 함께 걸어요.</p>
+    <small>용천수 수와 지하수 나이: <a href="https://pressian.com/pages/articles/2023112817051222294">프레시안 기고(제주환경운동연합, 2023.12.)</a>에 인용된 수치</small>
+  </div>
+</footer>
+</body>
+</html>
